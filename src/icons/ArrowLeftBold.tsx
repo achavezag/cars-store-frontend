@@ -1,0 +1,7 @@
+export function ArrowLeftBold(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M20 9v6h-8v4.84L4.16 12L12 4.16V9z" />
+    </svg>
+  )
+}
