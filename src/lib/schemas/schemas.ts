@@ -17,3 +17,15 @@ export const purchaseSchema = z.object({
     })
   ).min(1)
 });
+
+export const makeSchema = z.object({
+  name: z.string().min(1),
+  country: z.string().min(1),
+  factor: z.number().positive(),
+});
+
+export const modelSchema = z.object({
+  makeId: z.string().uuid(),
+  name: z.string().min(1),
+  factor: z.number().positive(),
+});

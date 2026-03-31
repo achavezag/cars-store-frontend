@@ -1,6 +1,6 @@
 "use client";
 
-import { createPurchase, getModelsByMake } from "@/lib/api/inventory";
+import { createPurchase, getModels } from "@/lib/api/inventory";
 import { colors } from "@/lib/utils/colors-dictionary";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
@@ -8,7 +8,7 @@ import PurchaseTable from "./purchase-table";
 import { usePurchaseStore } from "@/store/purchase-store";
 import { toast } from "sonner";
 import { groupRows } from "@/lib/helpers/purchase-group-rows";
-import { purchaseSchema } from "@/lib/schemas/purchase-schema";
+import { purchaseSchema } from "@/lib/schemas/schemas";
 import { Button } from "../ui/button";
 
 type Props = {
@@ -56,7 +56,7 @@ export default function ModelsContent({ makeId, makeFactor, onClose }: Props) {
 
   const { data, isLoading, isError: isQueryError } = useQuery({
     queryKey: ["models", makeId],
-    queryFn: () => getModelsByMake(makeId),
+    queryFn: () => getModels(makeId),
     enabled: !!makeId
   });
 
@@ -144,6 +144,10 @@ export default function ModelsContent({ makeId, makeFactor, onClose }: Props) {
     console.log("PURCHASE PAYLOAD", JSON.stringify(payload, null, 2));
     mutate(payload);
   };
+
+  if (!data?.length) {
+    return <div>No models found for this make</div>;
+  }
 
   return (
     <div className="space-y-4">

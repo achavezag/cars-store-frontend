@@ -45,7 +45,7 @@ export default function MovementsClient() {
     <div className="px-2 space-y-4 pb-4">
 
       {/* FILTERS */}
-      <div className="sticky top-2 bg-white z-10 border-b border-chart-1 flex justify-between py-2">
+      <div className="sticky top-0 bg-white z-10 border-b border-chart-1 flex justify-between py-2 pr-2">
         
         <Tabs
           value={filter}
@@ -55,7 +55,7 @@ export default function MovementsClient() {
             }
           }}
         >
-          <TabsList className="grid grid-cols-3 w-96">
+          <TabsList className="grid grid-cols-3 w-96 bg-chart-1">
             <TabsTrigger value="all">
               All ({counts.all})
             </TabsTrigger>

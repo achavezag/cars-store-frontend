@@ -28,6 +28,7 @@ export interface AvailableMakes {
 export interface ModelsByMake {
   id: string;
   makeId: string;
+  make: string;
   name: string;
   factor: number;
 };

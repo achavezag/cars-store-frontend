@@ -20,12 +20,17 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover"
 
+type Option = {
+  label: string;
+  value: string;
+};
+
 type SearchableSelectProps = {
   value?: string;
-  options: string[];
+  options: Option[];
   placeholder?: string;
   onChange: (value: string | undefined) => void;
-}
+};
 
 export function SearchableSelect({
   value,
@@ -34,9 +39,9 @@ export function SearchableSelect({
   onChange,
 }: SearchableSelectProps) {
 
-  const [open, setOpen] = React.useState(false)
+  const [open, setOpen] = React.useState(false);
 
-  const filteredOptions = options
+  const selected = options.find((o) => o.value === value);
 
   return (
     <div className="relative w-full">
@@ -54,7 +59,7 @@ export function SearchableSelect({
               <Search className="h-4 w-4 opacity-50" />
 
               <span className={cn(!value && "text-muted-foreground")}>
-                {value ? value : placeholder}
+                {selected ? selected.label : placeholder}
               </span>
 
             </div>            
@@ -77,16 +82,16 @@ export function SearchableSelect({
 
             <CommandGroup>
 
-              {filteredOptions.map((option) => (
+              {options.map((option) => (
                 <CommandItem
-                  key={option}
-                  value={option}
-                  onSelect={(currentValue) => {
-                    onChange(currentValue)
+                  key={option.value}
+                  value={option.label}
+                  onSelect={() => {
+                    onChange(option.value)
                     setOpen(false)
                   }}
                 >
-                  {option}
+                  {option.label}
                 </CommandItem>
               ))}
 

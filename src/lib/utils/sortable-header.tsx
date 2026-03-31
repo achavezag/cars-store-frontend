@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
-import { Column } from "@tanstack/react-table"
-import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react"
+import { Column } from "@tanstack/react-table";
+import { ArrowUpDown, ArrowUp, ArrowDown } from "lucide-react";
 
 type SortableHeaderProps<TData> = {
-  column: Column<TData, unknown>
-  title: string
+  column: Column<TData, unknown>;
+  title: string;
 }
 
 export default function SortableHeader<TData>({
@@ -13,7 +13,7 @@ export default function SortableHeader<TData>({
   title,
 }: SortableHeaderProps<TData>) {
 
-  const sort = column.getIsSorted()
+  const sort = column.getIsSorted();
 
   return (
     <div
@@ -26,5 +26,5 @@ export default function SortableHeader<TData>({
       {sort === "desc" && <ArrowDown size={14} />}
       {!sort && <ArrowUpDown size={14} className="opacity-50" />}
     </div>
-  )
+  );
 }

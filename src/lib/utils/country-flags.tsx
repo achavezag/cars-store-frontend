@@ -3,8 +3,8 @@
 import ReactCountryFlag from "react-country-flag";
 
 type FlagProps = {
-  code: string
-  size?: number
+  code: string;
+  size?: number;
 }
 
 export default function CountryFlag({ code, size = 1.2 }: FlagProps) {
@@ -17,5 +17,5 @@ export default function CountryFlag({ code, size = 1.2 }: FlagProps) {
         height: `${size}em`,
       }}
     />
-  )
+  );
 }

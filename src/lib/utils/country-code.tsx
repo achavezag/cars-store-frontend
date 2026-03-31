@@ -8,5 +8,5 @@ const countryMap: Record<string, string> = {
 }
 
 export function GetCountryCode(countryName: string): string {
-  return countryMap[countryName.toLowerCase()] ?? ""
+  return countryMap[countryName.toLowerCase()] ?? "";
 }

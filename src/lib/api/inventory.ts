@@ -1,12 +1,8 @@
 import { apiFetch } from "./client";
 import { AvailableMakes, InventoryCar, ModelsByMake } from "../types/inventory";
-// import { Movement } from "../types/@types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-/* export async function getMovements(): Promise<Movement[]> {
-  return apiFetch<Movement[]>("/movements");
-}; */
 export async function getMovements(params?: {
   from?: string;
   to?: string;
@@ -35,8 +31,9 @@ export async function getAvailables(): Promise<AvailableMakes[]> {
   return apiFetch<AvailableMakes[]>("/Make");
 };
 
-export async function getModelsByMake(makeId: string): Promise<ModelsByMake[]> {
-  return apiFetch<ModelsByMake[]>(`/Model/${makeId}`)
+export async function getModels(makeId?: string): Promise<ModelsByMake[]> {
+  const query = makeId ? `?makeId=${makeId}` : "";
+  return apiFetch<ModelsByMake[]>(`/Model/${query}`);
 };
 
 export async function createPurchase(payload: {
@@ -80,4 +77,36 @@ export async function createSale(payload: {
   if (!res.ok) throw new Error("Failed to create sale");
 
   return res.json();  
+};
+
+export async function createMake(payload: {
+  name: string;
+  country: string;
+  factor: number;
+}) {
+  const res = await fetch(`${API_URL}/Make`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) throw new Error("Failed to create make");
+
+  return res.json();
+};
+
+export async function createModel(payload: {
+  makeId: string;
+  name: string;
+  factor: number;
+}) {
+  const res = await fetch(`${API_URL}/Model`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) throw new Error("Failed to create model");
+
+  return res.json();
 };

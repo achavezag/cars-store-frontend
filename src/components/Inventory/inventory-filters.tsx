@@ -4,12 +4,17 @@ import { Input } from "@/components/ui/input";
 import { InventoryCarFilters } from "@/lib/types/inventory";
 import { SearchableSelect } from "../ui/searchable-select";
 
+type Option = {
+  label: string;
+  value: string;
+};
+
 type InventoryFiltersProps = {
   filters: InventoryCarFilters;
   setFilters: React.Dispatch<React.SetStateAction<InventoryCarFilters>>;
-  makes: string[];
-  models: string[];
-}
+  makes: Option[];
+  models: Option[];
+};
 
 export default function InventoryFilters({ filters, setFilters, makes, models }: InventoryFiltersProps) {
   return (    
@@ -20,7 +25,11 @@ export default function InventoryFilters({ filters, setFilters, makes, models }:
         value={filters.make}
         options={makes}
         onChange={(value) =>
-          setFilters((f) => ({ ...f, make: value }))
+          setFilters((f) => ({ 
+            ...f, 
+            make: value || "",
+            model: "", 
+          }))
         }
       />
 
@@ -29,17 +38,10 @@ export default function InventoryFilters({ filters, setFilters, makes, models }:
         value={filters.model}
         options={models}
         onChange={(value) =>
-          setFilters((f) => {
-            const newFilters = { ...f };
-          
-            if (!value) {
-              delete newFilters.make; // 🔥 clave
-            } else {
-              newFilters.make = value;
-            }
-          
-            return newFilters;
-          })
+          setFilters((f) => ({
+            ...f,
+            model: value || "",
+          }))
         }
       />
 

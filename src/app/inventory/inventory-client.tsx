@@ -1,11 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import InventoryFilters from "../../components/Inventory/inventory-filters";
-import InventoryTable from "../../components/Inventory/inventory-table";
-import { InventoryCarFilters } from "@/lib/types/inventory";
 import { useQuery } from "@tanstack/react-query";
 import { getInventory } from "@/lib/api/inventory";
+import { InventoryCarFilters } from "@/lib/types/inventory";
+import InventoryTable from "../../components/Inventory/inventory-table";
+import InventoryFilters from "../../components/Inventory/inventory-filters";
+import InventoryTableSkeleton from "@/components/Inventory/inventory-table-squeleton";
+
 
 export default function InventoryClient() {
 
@@ -14,16 +16,41 @@ export default function InventoryClient() {
     queryFn: getInventory,
   });
 
-  const makeOptions = [...new Set(cars.map((c) => c.make))].sort();
-  const modelOptions = [...new Set(cars.map((c) => c.model))].sort();
-
   const [filters, setFilters] = useState<InventoryCarFilters>({
     make: "",
     model: "",
     year: "",
     color: "",
     mileage: ""
-  })
+  });
+
+  const makeOptions = useMemo(
+    () =>
+      [...new Set(cars.map((c) => c.make))]
+        .sort()
+        .map((m) => ({ label: m, value: m })),
+    [cars]
+  );
+
+  const modelOptions = useMemo(
+    () =>
+      [...new Set(cars.map((c) => c.model))]
+        .sort()
+        .map((m) => ({ label: m, value: m })),
+    [cars]
+  );
+
+  const filteredModelOptions = useMemo(() => {
+    if (!filters.make) return modelOptions;
+
+    return modelOptions.filter((m) =>
+      cars.some(
+        (c) =>
+          c.make === filters.make &&
+          c.model === m.value
+      )
+    );
+  }, [filters.make, modelOptions, cars]);  
 
   const filteredCars = useMemo(() => {
     return cars.filter((car) => {    
@@ -38,7 +65,7 @@ export default function InventoryClient() {
   }, [cars, filters]);
 
   if (isLoading) {
-    return <div>Loading inventory...</div>;
+    return <InventoryTableSkeleton />;
   }
 
   return (
@@ -49,13 +76,13 @@ export default function InventoryClient() {
           filters={filters}
           setFilters={setFilters}
           makes={makeOptions}
-          models={modelOptions}
+          models={filteredModelOptions}
         />
       </div>
 
       <div className="flex-1 overflow-hidden">
         <InventoryTable cars={filteredCars} />
-      </div>
+      </div>    
 
     </div>
   )
